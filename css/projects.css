@@ -9,7 +9,7 @@
 
 .projects-content {
   position: relative;
-  isolation: isolate;                 /* keeps the bg layer behind the content */
+  isolation: isolate;
   padding: 80px 10% 50px 10%;
   border-top: 2px solid var(--color-white);
 }
@@ -26,7 +26,7 @@
 }
 
 .projects-content p a {
-  color: var(--color-primary);        /* replaces the inline link styles */
+  color: var(--color-primary);
 }
 
 /* ---------------------------- background layer ---------------------------- */
@@ -37,7 +37,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: var(--bg-height, 750px);    /* fixed height = the image never resizes */
+  height: var(--bg-height, 750px);
   z-index: -1;
   background-image:
     linear-gradient(rgba(46, 49, 65, 0.8), rgba(46, 49, 65, 0.8)),
@@ -63,7 +63,7 @@
 }
 
 .project-showcase .projects-content-images {
-  flex: 0 0 55%;                      /* image width: lower it for a smaller image */
+  flex: 0 0 55%;
   padding: 0;
 }
 
@@ -93,7 +93,7 @@
 
 .project-links {
   display: flex;
-  align-items: center;                /* button and icons share one line */
+  align-items: center;
   justify-content: flex-start;
   gap: 20px;
   margin-top: 30px;
@@ -135,7 +135,6 @@
 
 /* ---------------------------- expanding details ---------------------------- */
 
-/* Collapsed state. GSAP animates the height. */
 .project-details {
   height: 0;
   overflow: hidden;
@@ -159,14 +158,14 @@
 
 .project-greensolar {
   --bg-image: url("../images/greensolarbg.png");
-  margin-top: 50px;                   /* space under the sticky image (first project only) */
+  margin-top: 50px;
 }
 
 .project-90s            { --bg-image: url("../images/w98overhaulbg.jpg"); }
 .project-eikasden       { --bg-image: url("../images/eikasdenbg.png"); }
 .project-rightremovals  { --bg-image: url("../images/rightremovalsbg.jpg"); }
 .project-tabletennis    { --bg-image: url("../images/clissoldbg.jpeg"); }
-.project-corner-v2      { --bg-image: url("../images/eikascornerv2bg.jpg"); }
+.project-corner-v2      { --bg-image: url("../images/eikascorner.png"); }
 .project-corner-old     { --bg-image: url("../images/eikascornerv1bg.png"); }
 .project-portfolio-v2   { --bg-image: url("../images/portfoliov2bg.jpg"); }
 
