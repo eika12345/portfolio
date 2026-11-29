@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollTrigger: {
         trigger: ".skills",
         start: "top 80%",
-        end: "bottom top",
+        end: () => "+=" + steps * snaps.firstElementChild.offsetHeight,
         toggleActions: "play none none none",
         markers: debugMarkers
       },
