@@ -13,14 +13,16 @@
 .components-scroll {
   --snap-step: 100vh;
   --screen-h: 100vh;
+  --bar-gap: 0px;
   position: relative;
   height: calc((var(--panels, 3) - 1) * var(--snap-step) + var(--screen-h));
 }
 
 @supports (height: 100svh) {
   .components-scroll {
-    --snap-step: 100svh;
-    --screen-h: 100svh;
+    --snap-step: 100svh;                       /* scroll per panel: stays stable */
+    --screen-h: 100lvh;                        /* what's drawn: always fills the screen */
+    --bar-gap: calc(100lvh - 100svh);          /* height of the address bar */
   }
 }
 
@@ -67,8 +69,7 @@ html.components-snap {
 .component-card {
   flex: 0 0 100%;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,12 +132,12 @@ html.components-snap {
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
   .component-card {
-    align-items: flex-start;      /* was center: anchor to top so images line up */
-    padding: 170px 24px 70px;     /* top padding clears the big COMPONENTS heading */
+    align-items: flex-start;
+    padding: 170px 24px calc(60px + var(--bar-gap));  /* room at the bottom, also when the bar is showing */
   }
 
   .component-inner > img {
-    height: 40vh;
+    height: 32vh;      /* was 40vh, frees space so the links aren't at the edge */
   }
 
   .component-inner {
