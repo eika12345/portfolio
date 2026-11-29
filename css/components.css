@@ -4,12 +4,6 @@
   overflow: visible; /* allows sticky to work */
 }
 
-/* ---------- Scroll container ----------
-   Native CSS scroll-snap does the snapping (smooth, handled by the browser).
-   CSS position: sticky holds the panels in place; GSAP only slides them sideways.
-
-   --snap-step = how far you scroll for each panel (keep it <= 100vh).
-   Lower it (e.g. 70vh) for a shorter scroll between panels. */
 .components-scroll {
   --snap-step: 100vh;
   --screen-h: 100vh;
@@ -20,14 +14,14 @@
 
 @supports (height: 100svh) {
   .components-scroll {
-    --snap-step: 100svh;                       /* scroll per panel: stays stable */
-    --screen-h: 100lvh;                        /* what's drawn: always fills the screen */
-    --bar-gap: calc(100lvh - 100svh);          /* height of the address bar */
+    --snap-step: 100svh;
+    --screen-h: 100lvh;
+    --bar-gap: calc(100lvh - 100svh);
   }
 }
 
 .components-viewport {
-  position: sticky;                   /* holds the panels in place while you scroll through */
+  position: sticky;
   top: 0;
   width: 100%;
   height: var(--screen-h);
@@ -37,12 +31,11 @@
 
 .components-grid {
   display: flex;
-  width: 100%;                        /* = visible width; the cards overflow to the right */
+  width: 100%;
   height: 100%;
   will-change: transform;
 }
 
-/* Invisible snap targets, one per panel (created by scripts.js) */
 .components-snaps {
   position: absolute;
   top: 0;
@@ -55,17 +48,13 @@
 .components-snaps > div {
   height: var(--snap-step);
   scroll-snap-align: start;
-  scroll-snap-stop: always;           /* a fast flick can't skip a panel */
+  scroll-snap-stop: always;
 }
 
-/* Only switched on by JS while you're inside the section, so the rest of the page scrolls freely */
 html.components-snap {
   scroll-snap-type: y mandatory;
 }
 
-/* Each component = one full screen.
-   100% (not 100vw): in Chrome on Windows, 100vw includes the scrollbar,
-   which made each card ~15px wider than the visible area. */
 .component-card {
   flex: 0 0 100%;
   width: 100%;
@@ -81,11 +70,6 @@ html.components-snap {
   overflow: hidden;
 }
 
-/* ---------- Per-component backgrounds ----------
-   Swap the colour for an image any time, e.g.:
-   background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-                     url("../images/bg-map.jpg");
-*/
 .component-card:nth-child(1) { --card-bg: #14213d; }
 .component-card:nth-child(2) { --card-bg: #3a1c2b; }
 .component-card:nth-child(3) { --card-bg: #0f3d3e; }
@@ -103,8 +87,8 @@ html.components-snap {
 
 .component-inner > img {
   width: 100%;
-  height: min(70vh, 640px);           /* tall screenshots can't stretch the panel */
-  object-fit: cover;                  /* use "contain" to show the whole image instead */
+  height: min(70vh, 640px);
+  object-fit: cover;
   object-position: top center;
   border-radius: 12px;
   border: 2px solid var(--color-white);
@@ -133,11 +117,11 @@ html.components-snap {
 @media (max-width: 768px) {
   .component-card {
     align-items: flex-start;
-    padding: 170px 24px calc(60px + var(--bar-gap));  /* room at the bottom, also when the bar is showing */
+    padding: 170px 24px calc(60px + var(--bar-gap));
   }
 
   .component-inner > img {
-    height: 32vh;      /* was 40vh, frees space so the links aren't at the edge */
+    height: 32vh;
   }
 
   .component-inner {
