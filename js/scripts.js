@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollTrigger: {
         trigger: ".skills",
         start: "top 80%",
-        end: () => "+=" + steps * snaps.firstElementChild.offsetHeight,
+        end: "bottom top",
         toggleActions: "play none none none",
         markers: debugMarkers
       },
@@ -366,7 +366,7 @@ window.addEventListener("load", () => {
   const st = ScrollTrigger.create({
     trigger: scrollWrap,
     start: "top top",
-    end: "bottom bottom",
+    end: () => "+=" + steps * snaps.firstElementChild.offsetHeight,
     animation: slide,
     scrub: isChromium ? CHROMIUM_SMOOTHING : true,
     invalidateOnRefresh: true,
