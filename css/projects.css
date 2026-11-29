@@ -158,7 +158,6 @@
 
 .project-greensolar {
   --bg-image: url("../images/greensolarbg.png");
-  margin-top: 50px;
 }
 
 .project-90s            { --bg-image: url("../images/w98overhaulbg.jpg"); }

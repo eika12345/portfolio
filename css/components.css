@@ -63,31 +63,53 @@ html.components-snap {
   align-items: center;
   justify-content: center;
   padding: 80px 8vw;
-  background-color: var(--card-bg, var(--color-background-dark));
+  background-color: var(--card-bg, #14213d); /* fallback while the image loads */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), /* dark overlay for text readability */
+    var(--card-img, none);
   background-size: cover;
   background-position: center;
   position: relative;
   overflow: hidden;
+  border-top: 2px solid white;
+  border-bottom: 2px solid white;
 }
 
-.component-card:nth-child(1) { --card-bg: #14213d; }
-.component-card:nth-child(2) { --card-bg: #3a1c2b; }
-.component-card:nth-child(3) { --card-bg: #0f3d3e; }
+/* One background per card (paths are relative to this css file) */
+.component-card:nth-child(1) {
+  --card-bg: #efeae7;
+  --card-img: url('../images/mapbg.jpg');
+}
+.component-card:nth-child(2) {
+  --card-bg: #efeae7;
+  --card-img: url('../images/eventsbg.jpg');
+}
+.component-card:nth-child(3) {
+  --card-bg: #efeae7;
+  --card-img: url('../images/emailsubbg.jpg');
+}
 
 /* ---------- Panel content ---------- */
 .component-inner {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.6fr 1fr; /* wider image column */
   align-items: center;
   gap: 60px;
   text-align: left;
 }
 
-.component-inner > img {
+.component-shot {
+  display: block;
+}
+
+.component-shot img {
+  display: block;
   width: 100%;
-  height: min(70vh, 640px);
+  aspect-ratio: 16 / 10;   /* landscape; try 16 / 9 for wider */
+  max-height: 65vh;        /* never taller than the screen allows */
+  height: auto;
   object-fit: cover;
   object-position: top center;
   border-radius: 12px;
@@ -117,11 +139,14 @@ html.components-snap {
 @media (max-width: 768px) {
   .component-card {
     align-items: flex-start;
-    padding: 170px 24px calc(60px + var(--bar-gap));
+    padding: 150px 24px calc(60px + var(--bar-gap)); /* less top padding = more room for the image */
   }
 
-  .component-inner > img {
-    height: 32vh;
+  .component-shot img {
+    aspect-ratio: 3 / 4;   /* taller than before (was 4 / 5) */
+    height: auto;
+    max-height: 46vh;      /* was 38vh; this cap is what limits the height */
+    object-position: top center;
   }
 
   .component-inner {
