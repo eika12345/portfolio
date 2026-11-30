@@ -63,9 +63,9 @@ html.components-snap {
   align-items: center;
   justify-content: center;
   padding: 80px 8vw;
-  background-color: var(--card-bg, #14213d); /* fallback while the image loads */
+  background-color: var(--card-bg, #14213d);
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), /* dark overlay for text readability */
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
     var(--card-img, none);
   background-size: cover;
   background-position: center;
@@ -75,7 +75,6 @@ html.components-snap {
   border-bottom: 2px solid white;
 }
 
-/* One background per card (paths are relative to this css file) */
 .component-card:nth-child(1) {
   --card-bg: #efeae7;
   --card-img: url('../images/mapbg.jpg');
@@ -94,7 +93,7 @@ html.components-snap {
   width: 100%;
   max-width: 1200px;
   display: grid;
-  grid-template-columns: 1.6fr 1fr; /* wider image column */
+  grid-template-columns: 1.6fr 1fr;
   align-items: center;
   gap: 60px;
   text-align: left;
@@ -107,8 +106,8 @@ html.components-snap {
 .component-shot img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;   /* landscape; try 16 / 9 for wider */
-  max-height: 65vh;        /* never taller than the screen allows */
+  aspect-ratio: 16 / 10;
+  max-height: 65vh;
   height: auto;
   object-fit: cover;
   object-position: top center;
@@ -135,17 +134,16 @@ html.components-snap {
   margin-right: 16px;
 }
 
-/* ---------- Mobile ---------- */
 @media (max-width: 768px) {
   .component-card {
     align-items: flex-start;
-    padding: 150px 24px calc(60px + var(--bar-gap)); /* less top padding = more room for the image */
+    padding: 150px 24px calc(60px + var(--bar-gap));
   }
 
   .component-shot img {
-    aspect-ratio: 3 / 4;   /* taller than before (was 4 / 5) */
+    aspect-ratio: 3 / 4;
     height: auto;
-    max-height: 46vh;      /* was 38vh; this cap is what limits the height */
+    max-height: 46vh;
     object-position: top center;
   }
 

@@ -309,7 +309,7 @@
 }
 @media (max-width: 480px) {
   .stat {
-    display: block;          /* drop the 2-column grid */
+    display: block;
   }
 
   .stat-number {
@@ -319,7 +319,7 @@
 
   .stat-text {
     margin-top: 0;
-    overflow-wrap: anywhere; /* stops long words poking out of the container */
+    overflow-wrap: anywhere;
   }
 
   .stat-source {
