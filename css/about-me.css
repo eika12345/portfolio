@@ -307,3 +307,22 @@
     transition: none;
   }
 }
+@media (max-width: 480px) {
+  .stat {
+    display: block;          /* drop the 2-column grid */
+  }
+
+  .stat-number {
+    font-size: clamp(2.75rem, 14vw, 3.25rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-text {
+    margin-top: 0;
+    overflow-wrap: anywhere; /* stops long words poking out of the container */
+  }
+
+  .stat-source {
+    margin-top: 0.5rem;
+  }
+}
