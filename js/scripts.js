@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const allNavLinks = navLinks.querySelectorAll("a");
   const logoLink = document.querySelector(".navbar .logo-img").parentElement;
 
-  const footerLinks = document.querySelectorAll(".footer-links a");
+  const footerLinks = document.querySelectorAll(".footer-links a, .about-cta");
 
   // Toggle mobile menu
   menuToggle.addEventListener("click", () => {

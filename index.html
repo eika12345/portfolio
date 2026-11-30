@@ -148,52 +148,95 @@
 
       <section id="about-me" class="about grain">
 
-            <div class="sticky-image">
-              <img src="./images/about-me.png" alt="Sticky about me title">
+        <div class="sticky-image sticky-bar">
+          <picture>
+            <source media="(min-width: 769px)" srcset="./images/about-me-long.png">
+            <img src="./images/about-me.png" alt="">
+          </picture>
+        </div>
+
+        <h2 class="sr-only">About me</h2>
+
+        <div class="about-content">
+
+          <!-- intro -->
+          <div class="about-intro about-content-text">
+            <div class="about-copy">
+              <p class="about-lead">I create clean, user-friendly websites that help you stand out, build trust, and turn visitors into real clients.</p>
+              <p>I've been building websites for over 3 years, starting out in web design before moving into full-stack development. I've seen thousands of poor websites. I've also made some poor websites myself - but I've learnt what differentiates a website that cares about its users' experience from one that doesn't.</p>
+              <a href="#contact" class="about-cta">Get in touch</a>
             </div>
-            <h2 class="sr-only">About me</h2>
-
-          <div class="about-content">
-                <div class="about-content-text slide-up">
-                <p> I create clean, user-friendly websites that help you stand out, build trust, and turn visitors into real clients.</p>
-                <br>
-                <p>I've been building websites for over 3 years, starting out in web design before moving into full-stack development. I've seen thousands of poor websites. I've also made some poor websites myself - but I've learnt what differentiates a website that cares about its users' experience from one that doesn't.</p>
-              </div>
-                <!--- <div class="about-content-text slide-up">
-                <p>I never thought I would become a web developer, but here I am now. I quickly grew a passion for
-                  it and wanted to outsource my skills to small businesses.</p>
-              </div>-->
-
-              <div class="about-content-text slide-up">
-
-              <h2>SOME FACTS I'VE LEARNT</h2><br>
-
-            <p>“88% of online consumers are less likely to return after a bad experience.” - <a href="https://baymard.com/learn/ux-statistics" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">Baymard Institute</a></p><br>
-            <p>“Mobile users are five times more likely to abandon a task if the website isn’t optimized for mobile.” - <a href="https://baymard.com/learn/ux-statistics" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">Baymard Institute</a></p><br>
-            <p>“75% of users admit to making judgments about a company’s credibility based on their website’s design.” - <a href="https://credibility.stanford.edu/guidelines/index.html" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">Stanford Web Credibility Research</a></p>
-
-
-              </div>
-              <!--- <div class="about-content-text slide-up">
-                <p>I've decided that instead of just creating simple portfolios for myself, I should outsource my
-                  skills and help businesses around the world.</p>
-              </div>-->
+            
           </div>
 
+          <!-- what I do -->
+          <div class="about-content-text">
+            <h3 class="sr-only">What I do</h3>
+            <ul class="about-offer">
+              <li>
+                <h4>Redesigns that fix the basics</h4>
+                <p>Outdated pages, duplicate content and clunky layouts rebuilt into something clean and easy to use.</p>
+              </li>
+              <li>
+                <h4>Features that do something</h4>
+                <p>Quote calculators, checkout systems, admin pages and live review widgets, built around what your customers actually do.</p>
+              </li>
+              <li>
+                <h4>Easy for you to update</h4>
+                <p>Blogs and event listings that run from a Google Sheet, so you can change content without touching code.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- why it matters -->
+          <div class="about-facts about-content-text">
+            <h3>Why your website matters</h3>
+            <ul class="stats">
+              <li class="stat">
+                <span class="stat-number">88%</span>
+                <p class="stat-text">of online consumers are less likely to return after a bad experience.</p>
+                <p class="stat-source">Source: <a href="https://baymard.com/learn/ux-statistics" target="_blank" rel="noopener noreferrer">Baymard Institute</a></p>
+              </li>
+              <li class="stat">
+                <span class="stat-number">5×</span>
+                <p class="stat-text">more likely to abandon a task if you're on mobile and the website isn't optimised for it.</p>
+                <p class="stat-source">Source: <a href="https://baymard.com/learn/ux-statistics" target="_blank" rel="noopener noreferrer">Baymard Institute</a></p>
+              </li>
+              <li class="stat">
+                <span class="stat-number">75%</span>
+                <p class="stat-text">of users admit to judging a company's credibility by its website design.</p>
+                <p class="stat-source">Source: <a href="https://credibility.stanford.edu/guidelines/index.html" target="_blank" rel="noopener noreferrer">Stanford Web Credibility Research</a></p>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- skills -->
         <section class="skills">
           <div class="skills-content">
-            <span class="tag item">HTML</span>
-            <span class="tag item">CSS</span>
-            <span class="tag item">JavaScript</span>
-            <span class="tag item">Git</span>
-            <span class="tag item">Node</span>
-            <span class="tag item">Brevo</span>
-            <span class="tag item">Stripe</span>
-            <span class="tag item">Supabase</span>
-            <span class="tag item">Sheets</span>
-            <span class="tag item">GSAP</span>
-            <span class="tag item">Printful</span>
-            <span class="tag item">Figma</span>
+            <div class="skills-group">
+              <h3>Design and front end</h3>
+              <ul class="skills-tags">
+                <li class="tag item">HTML</li>
+                <li class="tag item">CSS</li>
+                <li class="tag item">JavaScript</li>
+                <li class="tag item">GSAP</li>
+                <li class="tag item">Figma</li>
+              </ul>
+            </div>
+            <div class="skills-group">
+              <h3>Services and tools</h3>
+              <ul class="skills-tags">
+                <li class="tag item">Node</li>
+                <li class="tag item">Git</li>
+                <li class="tag item">Supabase</li>
+                <li class="tag item">Stripe</li>
+                <li class="tag item">Brevo</li>
+                <li class="tag item">Printful</li>
+                <li class="tag item">Sheets</li>
+              </ul>
+            </div>
           </div>
         </section>
       </section>
@@ -201,9 +244,13 @@
       <!---------------------------------------- projects ---------------------------------------->
       <section id="projects" class="projects grain">
 
-        <div class="sticky-image">
-          <img src="./images/projects.png" alt="Sticky projects title">
+        <div class="sticky-image sticky-bar">
+          <picture>
+            <source media="(min-width: 769px)" srcset="./images/projects-long.png" width="4630" height="160">
+            <img src="./images/projects.png" alt="projects img">
+          </picture>
         </div>
+
         <h2 class="sr-only">Projects</h2>
 
         <!--------------------- Green Solar --------------------->
@@ -692,9 +739,15 @@
 
         <!---------------------------------------- components --------------------------------------->
         <section id="components" class="components grain">
-          <div class="sticky-image">
-            <img src="./images/components.png" alt="Sticky components logo">
+
+          <div class="sticky-image sticky-bar no-stick">
+            <picture>
+              <source media="(min-width: 769px)" srcset="./images/components-long.png">
+              <img src="./images/components.png" alt="components img">
+            </picture>
           </div>
+
+          <h2 class="sr-only">Components</h2>
 
           <!-- Components Grid -->
           <div class="components-scroll">
@@ -774,9 +827,12 @@
         <!---------------------------------------- contact --------------------------------------->
       <section id="contact" class="contact grain">
 
-        <div class="sticky-image">
-            <img src="./images/contact.png" alt="Sticky contact logo">
-          </div>
+        <div class="sticky-image sticky-bar">
+          <picture>
+            <source media="(min-width: 769px)" srcset="./images/contact-long.png" width="4198" height="160">
+            <img src="./images/contact.png" alt="">
+          </picture>
+        </div>
 
           <h2 class="sr-only">Contact</h2>
           <div class="contact-image">
@@ -797,9 +853,9 @@
           <div class="form-group">
             <!--honey pot field -->
             <div class="hp-wrapper" aria-hidden="true">
-            <label for="website" style="display:none;">Website</label>
-            <input id="website" name="website" type="text" autocomplete="off" tabindex="-1" />
-          </div>
+              <label for="website" style="display:none;">Website</label>
+              <input id="website" name="website" type="text" autocomplete="off" tabindex="-1" />
+            </div>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" placeholder="Your name" required>
           </div>
@@ -814,14 +870,12 @@
             <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
           </div>
           
-
           <button type="submit" class="submit-btn">Send Message</button>
         </form>
 
         <div class="circle-image">
-        <img src="./images/mountaincircle.png" alt="me on mountain">
+          <img src="./images/mountaincircle.png" alt="me on mountain">
         </div>
-
       </section>
 
       <!---------------------------------------- footer --------------------------------------->

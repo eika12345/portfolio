@@ -2,10 +2,8 @@
   text-align: center;
   overflow: visible;
 }
-
-.about-content {
-  padding: 40px 50px 80px 50px;
-  z-index: 1;
+.sticky-image.no-stick {
+  position: static;
 }
 
 .sticky-image {
@@ -27,80 +25,285 @@
   -webkit-backdrop-filter: blur(5px);
   z-index: 100;
 }
+.sticky-image.sticky-bar {
+  width: 100%;
+  margin: 0;
+}
 
+@media (min-width: 769px) {
+  .sticky-image.sticky-bar img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.about-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 50px 40px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 10vw, 128px);
+}
 
 .about-content-text {
-  padding: 25px 35% 25px;
-  text-align: center;
   opacity: 0;
   transform: translateY(60px);
   transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
-  z-index: 1;
-
-
 }
 .about-content-text.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.about-content-text p {
-  color: var(--color-white);
-  font-family: var(--font-body-medium);
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
 }
-.about-content-text h2 {
+
+.about-copy {
+  max-width: 56ch;
+}
+
+.about-copy p {
+  font-family: var(--font-body-medium);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-white);
+}
+
+.about-copy .about-lead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  justify-self: center;
+}
+
+.about-cta {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.55rem 1rem;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid var(--color-primary);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.about-cta:hover {
+  transform: translateY(-2px);
+}
+.about-cta:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.about-offer {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.about-offer li {
+  border-top: 2px solid var(--color-white);
+  padding-top: 1rem;
+}
+
+.about-offer h4 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+}
+
+.about-offer p {
+  font-family: var(--font-body-medium);
+  line-height: 1.6;
+  color: var(--color-white);
+  opacity: 0.85;
+}
+
+.about-facts h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--color-white);
+  margin-bottom: 2.5rem;
+}
+
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.stat {
+  border-top: 2px solid var(--color-white);
+  padding-top: 1rem;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--color-primary);
 }
-/* ------------------skills----------------- */
+
+.stat-text {
+  margin-top: 0.75rem;
+  font-family: var(--font-body-medium);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-white);
+}
+
+.stat-source {
+  margin-top: 0.75rem;
+  font-family: var(--font-body-medium);
+  font-size: 0.875rem;
+  color: var(--color-white);
+}
+.stat-source a {
+  color: var(--color-primary);
+}
+.stat-source a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 
 .skills {
-display: flex;
-flex-wrap: wrap;
-gap: 5px;
-justify-content: center;
-padding-bottom: 130px;
+  padding-bottom: 130px;
 }
+
 .skills-content {
-  padding: 0px 50px 0px 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 50px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.skills-group h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-white);
+  opacity: 0.8;
+  margin-bottom: 0.75rem;
+}
+
+.skills-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .tag {
-padding: 5px 10px;
-border-radius: 8px;
-font-size: 14px;
-font-weight: bold;
-color: white;
-display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  display: inline-block;
 }
 
 .item { border: 2px solid var(--color-white); }
 
-@media (max-width: 768px) {
-  .skills {
-    padding-bottom: 70px;
+@media (max-width: 900px) {
+  .about-offer {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+  .stat-number {
+    grid-row: 1 / span 2;
+    font-size: 3.25rem;
+  }
+  .stat-text,
+  .stat-source {
+    margin-top: 0;
+  }
+  .stat-source {
+    margin-top: 0.5rem;
   }
 }
 
-/* ------------------about me - max-width 768----------------- */
 @media (max-width: 768px) {
   .about {
     display: block;
-    height: auto;           
-    
+    height: auto;
   }
 
   .sticky-image {
     position: sticky;
     width: 100%;
     top: 41px;
-  } 
-  .about-content-text {
-    padding-left: 0;
-    padding-right: 0;
   }
+
   .about-content {
-    padding-left: 10%;
-    padding-right: 10%;
-    padding-bottom: 40px;
+    padding: 40px 10% 40px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    order: -1;
+    max-width: 220px;
+    justify-self: start;
+  }
+
+  .skills {
+    padding-bottom: 70px;
+  }
+  .skills-content {
+    grid-template-columns: 1fr;
+    padding: 0 10%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-content-text {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .about-cta {
+    transition: none;
   }
 }
