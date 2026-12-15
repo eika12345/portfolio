@@ -156,10 +156,8 @@
 
 /* ---------------------------- per project: background images ---------------------------- */
 
-.project-greensolar {
-  --bg-image: url("../images/greensolarbg.png");
-}
-
+.project-greensolar     { --bg-image: url("../images/greensolarbg.png"); }
+.project-eikasstudio    { --bg-image: url("../images/eikasstudiobg.jpeg"); }
 .project-90s            { --bg-image: url("../images/w98overhaulbg.jpg"); }
 .project-eikasden       { --bg-image: url("../images/eikasdenbg.png"); }
 .project-rightremovals  { --bg-image: url("../images/rightremovalsbg.jpg"); }
