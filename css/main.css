@@ -155,10 +155,28 @@ body {
 #page-transition.active {
   left: 0;
 }
-.sticky-image img {
-  transform-origin: top center;
-  z-index: 100;
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 56px) 0;
+  color: var(--color-primary);
+  font: .78rem/1.4 var(--font-body-medium);
+  text-transform: uppercase;
+  letter-spacing: .12em;
 }
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .35;
+}
+.about, .components { scroll-margin-top: 48px; }
+
 /* Loading Text */
 #page-transition .loading-text {
   color: var(--color-primary);

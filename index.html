@@ -148,14 +148,7 @@
 
       <section id="about-me" class="about grain">
 
-        <div class="sticky-image sticky-bar">
-          <picture>
-            <source media="(min-width: 769px)" srcset="./images/about-me-long.png">
-            <img src="./images/about-me.png" alt="">
-          </picture>
-        </div>
-
-        <h2 class="sr-only">About me</h2>
+        <h2 class="section-divider">About me</h2>
 
         <div class="about-content">
 
@@ -228,25 +221,28 @@
       <!---------------------------------------- projects ---------------------------------------->
       <section id="projects" class="projects grain">
 
-        <div class="sticky-image sticky-bar">
-          <picture>
-            <source media="(min-width: 769px)" srcset="./images/projects-long.png" width="4630" height="160">
-            <img src="./images/projects.png" alt="projects img">
-          </picture>
-        </div>
+        <p class="section-divider">Project archive / 07</p>
 
-        <h2 class="sr-only">Projects</h2>
-
+        <div class="projects-inner">
+          <div class="projects-intro">
+            <div>
+              <h2>What I've built.</h2>
+            </div>
+          </div>
+          <div class="projects-grid">
         <!--------------------- Green Solar --------------------->
         <div class="projects-content project-greensolar">
-          <h2>Green Solar - Solar Panel Installation Company</h2>
 
           <div class="project-showcase">
             <div class="projects-content-images">
-              <img src="./images/greensolar.png" alt="Green Solar website homepage">
+              <img src="./images/greensolar.png" alt="Green Solar website homepage" width="1920" height="911" loading="lazy" decoding="async">
             </div>
 
             <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">01 / 07</span>
+                <h3 class="project-title">Green Solar - Solar Panel Installation Company</h3>
+              </div>
               <p>A re-design focusing on improving UI/UX. Supports multiple languages, a quote calculator, a solar calculator, and blog/projects pages.</p>
 
               <div class="project-tags">
@@ -258,15 +254,17 @@
 
               <div class="project-links">
                 <button class="project-toggle" aria-expanded="false" aria-controls="details-greensolar">
-                  <span class="label">Read more</span>
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
                 </button>
 
-                <a href="https://eika12345.github.io/greensolar.com/index.html" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="view website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
+                <a href="https://eika12345.github.io/greensolar.com/index.html" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
                 </a>
 
                 <a href="https://github.com/eika12345/greensolar.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
                 </a>
               </div>
 
@@ -275,7 +273,7 @@
 
           
 
-          <div class="project-details" id="details-greensolar">
+          <div class="project-details" id="details-greensolar" hidden>
             <div class="project-details-inner">
 
               <div class="detail-block">
@@ -293,161 +291,19 @@
 
         </div>
 
-        <!--------------------- Eika's Studio --------------------->
-        <div class="projects-content project-eikasstudio">
-          <h2>Eika's Studio | Nature & Photography</h2>
-
-          <div class="project-showcase">
-            <div class="projects-content-images">
-              <img src="./images/eikasstudio.png" alt="eikas studio homepage">
-            </div>
-
-            <div class="project-showcase-text">
-              <p>A photography website dedicated to nature.</p>
-
-              <div class="project-tags">
-                <span class="tag item">HTML</span>
-                <span class="tag item">CSS</span>
-                <span class="tag item">JavaScript</span>
-                <span class="tag item">GSAP</span>
-              </div>
-
-              <div class="project-links">
-                <button class="project-toggle" aria-expanded="false" aria-controls="details-eikasstudio">
-                  <span class="label">Read more</span>
-                </button>
-
-                <a href="https://eika12345.github.io/photography-site/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="view website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
-                </a>
-
-                <a href="https://github.com/eika12345/photography-site" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
-                </a>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="project-details" id="details-eikasstudio">
-            <div class="project-details-inner">
-
-              <div class="detail-block">
-                <h3>FEATURES</h3>
-                <p>A one page design built around GSAP ScrollTrigger animations.</p>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
-        <!--------------------- 90's Overhaul --------------------->
-        <div class="projects-content project-90s">
-          <h2>90's Overhaul - A Windows 98 styled portfolio (v3)</h2>
-
-          <div class="project-showcase">
-            <div class="projects-content-images">
-              <img src="./images/erikasportfolio98.jpg" alt="Windows 98 themed portfolio website screenshot">
-            </div>
-
-            <div class="project-showcase-text">
-              <p>Windows 98 themed web dev portfolio.</p>
-
-              <div class="project-tags">
-                <span class="tag item">HTML</span>
-                <span class="tag item">CSS</span>
-                <span class="tag item">JavaScript</span>
-              </div>
-
-              <div class="project-links">
-                <button class="project-toggle" aria-expanded="false" aria-controls="details-90s">
-                  <span class="label">Read more</span>
-                </button>           
-
-                <a href="https://eika12345.github.io/windows-98/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="view website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
-                </a>
-
-                <a href="https://github.com/eika12345/windows-98" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
-                </a>
-              </div>
-            </div>
-          </div>
-
-
-
-          <div class="project-details" id="details-90s">
-            <div class="project-details-inner">
-
-              <div class="detail-block">
-                <h3>FEATURES</h3>
-                <p>Movable and stackable windows, minimising and maximising, folder system, start menu, and a taskbar. Works on mobile.</p>
-              </div>
-
-            </div>
-          </div>
-        </div>
-        <!--------------------- Eika's Den --------------------->
-        <div class="projects-content project-eikasden">
-          <h2>Eika's Den - An online fashion store</h2>
-
-          <div class="project-showcase">
-            <div class="projects-content-images">
-              <img src="./images/eikasden1.png" alt="Eika's Den online fashion store homepage">
-            </div>
-
-            <div class="project-showcase-text">
-              <p>My brutalist style e-commerce website, inspired by <a href="https://golflefleur.com/" target="_blank" rel="noopener noreferrer">Golf Le Fleur</a>.</p>
-
-              <div class="project-tags">
-                <span class="tag item">HTML</span>
-                <span class="tag item">CSS</span>
-                <span class="tag item">JavaScript</span>
-                <span class="tag item">Stripe</span>
-                <span class="tag item">Printful</span>
-              </div>
-
-              <div class="project-links">
-                <button class="project-toggle" aria-expanded="false" aria-controls="details-eikasden">
-                  <span class="label">Read more</span>
-                </button>
-
-                <a href="https://github.com/eika12345/Eikas-Den" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-details" id="details-eikasden">
-            <div class="project-details-inner">
-
-              <div class="detail-block">
-                <h3>FEATURES</h3>
-                <p>Fully working cart system, catalogue for different types of clothing, and a secure, integrated checkout system.</p>
-              </div>
-
-              <div class="detail-block">
-                <h3>HOW IT WORKS</h3>
-                <p>All products are fulfilled by Printful’s print-on-demand (POD) service, with a payment gateway powered by Stripe. After purchase, everything is crafted and delivered by Printful.</p>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
         <!--------------------- Right Removals --------------------->
         <div class="projects-content project-rightremovals">
-          <h2>Moving Company Re-design</h2>
 
           <div class="project-showcase">
             <div class="projects-content-images">
-              <img src="./images/rightremovals.png" alt="Right Removals redesigned website homepage">
+              <img src="./images/rightremovals.png" alt="Right Removals redesigned website homepage" width="1920" height="918" loading="lazy" decoding="async">
             </div>
 
             <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">02 / 07</span>
+                <h3 class="project-title">Moving Company Re-design</h3>
+              </div>
               <p>A re-design that gives the website a fresh, modern look.</p>
 
               <div class="project-tags">
@@ -461,21 +317,23 @@
 
               <div class="project-links">
                 <button class="project-toggle" aria-expanded="false" aria-controls="details-rightremovals">
-                  <span class="label">Read more</span>
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
                 </button>
 
                 <a href="https://eika12345.github.io/Right-Removals-Redesign/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
                 </a>
 
                 <a href="https://github.com/eika12345/Right-Removals-Redesign" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="project-details" id="details-rightremovals">
+          <div class="project-details" id="details-rightremovals" hidden>
             <div class="project-details-inner">
 
               <div class="detail-block">
@@ -493,16 +351,178 @@
           </div>
         </div>
 
-        <!--------------------- Table Tennis Club --------------------->
-        <div class="projects-content project-tabletennis">
-          <h2>Table Tennis Club homepage</h2>
+        <!--------------------- Eika's Studio --------------------->
+        <div class="projects-content project-eikasstudio">
 
           <div class="project-showcase">
             <div class="projects-content-images">
-              <img src="./images/tabletennisclub.png" alt="Table tennis club homepage mock-up">
+              <img src="./images/eikasstudio.png" alt="eikas studio homepage" width="1920" height="914" loading="lazy" decoding="async">
             </div>
 
             <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">03 / 07</span>
+                <h3 class="project-title">Eika's Studio | Nature & Photography</h3>
+              </div>
+              <p>A photography website dedicated to nature.</p>
+
+              <div class="project-tags">
+                <span class="tag item">HTML</span>
+                <span class="tag item">CSS</span>
+                <span class="tag item">JavaScript</span>
+                <span class="tag item">GSAP</span>
+              </div>
+
+              <div class="project-links">
+                <button class="project-toggle" aria-expanded="false" aria-controls="details-eikasstudio">
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
+                </button>
+
+                <a href="https://eika12345.github.io/photography-site/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
+                </a>
+
+                <a href="https://github.com/eika12345/photography-site" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="project-details" id="details-eikasstudio" hidden>
+            <div class="project-details-inner">
+
+              <div class="detail-block">
+                <h3>FEATURES</h3>
+                <p>A one page design built around GSAP ScrollTrigger animations.</p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!--------------------- 90's Overhaul --------------------->
+        <div class="projects-content project-90s">
+
+          <div class="project-showcase">
+            <div class="projects-content-images">
+              <img src="./images/erikasportfolio98.jpg" alt="Windows 98 themed portfolio website screenshot" width="1920" height="935" loading="lazy" decoding="async">
+            </div>
+
+            <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">04 / 07</span>
+                <h3 class="project-title">90's Overhaul - A Windows 98 styled portfolio (v3)</h3>
+              </div>
+              <p>Windows 98 themed web dev portfolio.</p>
+
+              <div class="project-tags">
+                <span class="tag item">HTML</span>
+                <span class="tag item">CSS</span>
+                <span class="tag item">JavaScript</span>
+              </div>
+
+              <div class="project-links">
+                <button class="project-toggle" aria-expanded="false" aria-controls="details-90s">
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
+                </button>           
+
+                <a href="https://eika12345.github.io/windows-98/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
+                </a>
+
+                <a href="https://github.com/eika12345/windows-98" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="project-details" id="details-90s" hidden>
+            <div class="project-details-inner">
+
+              <div class="detail-block">
+                <h3>FEATURES</h3>
+                <p>Movable and stackable windows, minimising and maximising, folder system, start menu, and a taskbar. Works on mobile.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <!--------------------- Eika's Den --------------------->
+        <div class="projects-content project-eikasden">
+
+          <div class="project-showcase">
+            <div class="projects-content-images">
+              <img src="./images/eikasden1.png" alt="Eika's Den online fashion store homepage" width="1920" height="915" loading="lazy" decoding="async">
+            </div>
+
+            <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">05 / 07</span>
+                <h3 class="project-title">Eika's Den - An online fashion store</h3>
+              </div>
+              <p>My brutalist style e-commerce website, inspired by <a href="https://golflefleur.com/" target="_blank" rel="noopener noreferrer">Golf Le Fleur</a>.</p>
+
+              <div class="project-tags">
+                <span class="tag item">HTML</span>
+                <span class="tag item">CSS</span>
+                <span class="tag item">JavaScript</span>
+                <span class="tag item">Stripe</span>
+                <span class="tag item">Printful</span>
+              </div>
+
+              <div class="project-links">
+                <button class="project-toggle" aria-expanded="false" aria-controls="details-eikasden">
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
+                </button>
+
+                <a href="https://github.com/eika12345/Eikas-Den" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-details" id="details-eikasden" hidden>
+            <div class="project-details-inner">
+
+              <div class="detail-block">
+                <h3>FEATURES</h3>
+                <p>Fully working cart system, catalogue for different types of clothing, and a secure, integrated checkout system.</p>
+              </div>
+
+              <div class="detail-block">
+                <h3>HOW IT WORKS</h3>
+                <p>All products are fulfilled by Printful’s print-on-demand (POD) service, with a payment gateway powered by Stripe. After purchase, everything is crafted and delivered by Printful.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!--------------------- Table Tennis Club --------------------->
+        <div class="projects-content project-tabletennis">
+
+          <div class="project-showcase">
+            <div class="projects-content-images">
+              <img src="./images/tabletennisclub.png" alt="Table tennis club homepage mock-up" width="1920" height="918" loading="lazy" decoding="async">
+            </div>
+
+            <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">06 / 07</span>
+                <h3 class="project-title">Table Tennis Club homepage</h3>
+              </div>
               <p>A home page mock-up of what a table tennis club's website would look like.</p>
 
               <div class="project-tags">
@@ -513,21 +533,23 @@
 
               <div class="project-links">
                 <button class="project-toggle" aria-expanded="false" aria-controls="details-tabletennis">
-                  <span class="label">Read more</span>
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
                 </button>
 
                 <a href="https://eika12345.github.io/Table-Tennis-Club/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
                 </a>
 
                 <a href="https://github.com/eika12345/Table-Tennis-Club" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="project-details" id="details-tabletennis">
+          <div class="project-details" id="details-tabletennis" hidden>
             <div class="project-details-inner">
 
               <div class="detail-block">
@@ -541,14 +563,17 @@
 
         <!--------------------- Eika's Corner v2 --------------------->
         <div class="projects-content project-corner-v2">
-          <h2>Eika's Corner - My blog v2</h2>
 
           <div class="project-showcase">
             <div class="projects-content-images">
-              <img src="./images/eikascorner.png" alt="Eika's Corner blog, version 2, homepage">
+              <img src="./images/eikascorner.png" alt="Eika's Corner blog, version 2, homepage" width="1920" height="913" loading="lazy" decoding="async">
             </div>
 
             <div class="project-showcase-text">
+              <div class="project-heading">
+                <span class="project-number" aria-hidden="true">07 / 07</span>
+                <h3 class="project-title">Eika's Corner - My blog v2</h3>
+              </div>
               <p>My own personal/blog website.</p>
 
               <div class="project-tags">
@@ -560,21 +585,23 @@
 
               <div class="project-links">
                 <button class="project-toggle" aria-expanded="false" aria-controls="details-corner-v2">
-                  <span class="label">Read more</span>
+                  <span aria-hidden="true">[</span><span class="label">Read more</span><span aria-hidden="true">]</span>
                 </button>
 
                 <a href="https://eikascorner.neocities.org/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View website">
-                  <img src="./images/link.png" alt="website link" class="icon link-image">
+                  <img src="./images/link.png" alt="" class="icon link-image">
+                  <span>Live site</span>
                 </a>
 
                 <a href="https://github.com/eika12345/eikas-corner" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub">
-                  <img src="./images/github.png" alt="github link" class="icon github-image">
+                  <img src="./images/github.png" alt="" class="icon github-image">
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="project-details" id="details-corner-v2">
+          <div class="project-details" id="details-corner-v2" hidden>
             <div class="project-details-inner">
 
               <div class="detail-block">
@@ -585,6 +612,9 @@
               
 
             </div>
+          </div>
+        </div>
+
           </div>
         </div>
 
@@ -773,18 +803,10 @@
         <!---------------------------------------- components --------------------------------------->
         <section id="components" class="components grain">
 
-          <div class="sticky-image sticky-bar no-stick">
-            <picture>
-              <source media="(min-width: 769px)" srcset="./images/components-long.png">
-              <img src="./images/components.png" alt="components img">
-            </picture>
-          </div>
-
-          <h2 class="sr-only">Components</h2>
-
           <!-- Components Grid -->
           <div class="components-scroll">
             <div class="components-viewport">
+              <h2 class="section-divider">Components / 03</h2>
               <div class="components-grid">
 
                 <!-- Component 1 -->
@@ -860,28 +882,24 @@
         <!---------------------------------------- contact --------------------------------------->
       <section id="contact" class="contact grain">
 
-        <div class="sticky-image sticky-bar">
-          <picture>
-            <source media="(min-width: 769px)" srcset="./images/contact-long.png" width="4198" height="160">
-            <img src="./images/contact.png" alt="">
-          </picture>
-        </div>
+        <p class="section-divider">Get in touch</p>
 
-          <h2 class="sr-only">Contact</h2>
-          <div class="contact-image">
-          <a href="https://github.com/eika12345" target="_blank" rel="noopener noreferrer">
-            <img src="./images/github.png" alt="GitHub profile"></a>
-
-          <a href="mailto:webdev@erikaspetrauskas.com">
-            <img src="./images/mail.png" alt="Email Erikas"></a>
-
-          <a href="https://www.upwork.com/freelancers/~01c82500ffd4c0a535?viewMode=1" target="_blank" rel="noopener noreferrer">
-            <img src="./images/upwork.png" alt="Upwork profile"></a>
-
-          <a href="https://www.instagram.com/erikas.2005/" target="_blank" rel="noopener noreferrer">
-            <img src="./images/instagram.png" alt="Instagram profile"></a>
-
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <h2>Have a project<br class="contact-break"> in mind?</h2>
+            <a class="contact-email" href="mailto:webdev@erikaspetrauskas.com">webdev@erikaspetrauskas.com <span aria-hidden="true">↗</span></a>
+            <div class="contact-image" aria-label="Social profiles">
+              <a href="https://github.com/eika12345" target="_blank" rel="noopener noreferrer"><img src="./images/github.png" alt="">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.upwork.com/freelancers/~01c82500ffd4c0a535?viewMode=1" target="_blank" rel="noopener noreferrer"><img src="./images/upwork.png" alt="">Upwork <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/erikas.2005/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.png" alt="">Instagram <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="circle-image">
+              <img src="./images/mountaincircle.png" alt="Erikas on a mountain" loading="lazy">
+              <div><strong>Erikas Petrauskas</strong><span>Full-stack web developer</span></div>
+            </div>
           </div>
+          <div class="contact-form-panel">
+            <h3>Tell me about your project</h3>
         <form id="contact-form" action="https://formspree.io/f/xovkkwpw" method="POST">
           <div class="form-group">
             <!--honey pot field -->
@@ -900,28 +918,34 @@
 
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="What would you like to build?" required></textarea>
           </div>
           
-          <button type="submit" class="submit-btn">Send Message</button>
+          <button type="submit" class="submit-btn">Send message <span aria-hidden="true">↗</span></button>
         </form>
-
-        <div class="circle-image">
-          <img src="./images/mountaincircle.png" alt="me on mountain">
+          </div>
         </div>
       </section>
 
       <!---------------------------------------- footer --------------------------------------->
       <footer id="footer" class="footer">
         <div class="footer-container">
-          <p>Made by Erikas Petrauskas. Contact form powered by <a href="https://formspree.io/" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">Formspree.</a></p>
-          <div class="footer-links">
-            <a href="#projects">PROJECTS</a>
-            <a href="#contact">CONTACT</a>
-            <a href="https://github.com/eika12345" target="_blank" rel="noopener noreferrer">GITHUB</a>
-            <a href="https://eikascorner.neocities.org/" target="_blank" rel="noopener noreferrer">EIKA'S CORNER</a>
-            <a href="privacy.html">PRIVACY</a>
-            <a href="ErikasPetrauskasCVWebdev2026.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a href="/" aria-label="Erikas Petrauskas, home"><img src="images/ep.logo.png" alt=""></a>
+              <div><strong>Erikas Petrauskas</strong><p>Full-stack web developer</p></div>
+            </div>
+            <div class="footer-links" aria-label="Footer links">
+              <a href="#projects">Projects</a>
+              <a href="#contact">Contact</a>
+              <a href="https://github.com/eika12345" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://eikascorner.neocities.org/" target="_blank" rel="noopener noreferrer">Eika's Corner</a>
+              <a href="ErikasPetrauskasCVWebdev2026.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>Made by Erikas Petrauskas. Form powered by <a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">Formspree</a>.</p>
+            <a href="privacy.html">Privacy</a>
           </div>
         </div>
       </footer>

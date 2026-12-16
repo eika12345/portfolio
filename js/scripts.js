@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener('load', () => {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     const debugMarkers = false;
 
     const tags = document.querySelectorAll('.skills .tag');
@@ -77,34 +78,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ease: "power3.out"
     });
 
-    gsap.from(".projects .projects-content", {
-      scrollTrigger: {
-        trigger: ".projects",
-        start: "top 75%",
-        toggleActions: "play none none none"
-      },
-      opacity: 0,
-      y: 60,
-      duration: 0.8,
-      stagger: 0.18,
-      ease: "power3.out"
-    });
 
-    gsap.from(".projects .projects-content-images img", {
-      scrollTrigger: {
-        trigger: ".projects",
-        start: "top 85%",
-        toggleActions: "play none none none"
-      },
-      opacity: 0,
-      scale: 0.98,
-      duration: 0.9,
-      stagger: 0.18,
-      ease: "power3.out"
-    });
   });
 
-AOS.init({ duration: 800, once: true });
+if (typeof AOS !== "undefined") AOS.init({ duration: 800, once: true });
 
 // Formspree
 document
@@ -144,46 +121,105 @@ document
     }
   });
 
-// ---------- Project "Read more" toggles ----------
+// ---------- Projects: individual scroll reveals ----------
+window.addEventListener("load", () => {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray(".projects-grid .projects-content").forEach((project) => {
+        const imageFrame = project.querySelector(".projects-content-images");
+        const text = project.querySelector(".project-showcase-text");
+
+        // Each project has its own trigger, instead of animating the entire gallery.
+        gsap.timeline({
+          scrollTrigger: { trigger: project, start: "top 88%", once: true },
+          defaults: { ease: "power3.out" }
+        })
+          .fromTo(imageFrame, { clipPath: "inset(0 0 100% 0)" },
+            { clipPath: "inset(0 0 0% 0)", duration: 0.8, clearProps: "clipPath" })
+          .fromTo(imageFrame, { scale: 0.965 }, { scale: 1, duration: 1.05 }, 0)
+          .from(text.children, { y: 20, opacity: 0, duration: 0.45,
+            stagger: 0.075, clearProps: "transform,opacity" }, 0.24);
+      });
+  });
+});
+
+// ---------- Project details: accessible, interruptible GSAP accordion ----------
 document.addEventListener("DOMContentLoaded", () => {
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  document.querySelectorAll(".project-toggle").forEach((btn) => {
-    const panel = document.getElementById(btn.getAttribute("aria-controls"));
-    const blocks = panel.querySelectorAll(".detail-block");
-    const arrow = btn.querySelector(".arrow");
-    const label = btn.querySelector(".label");
-
-    const tl = gsap.timeline({
-      paused: true,
-      defaults: { ease: "power3.out" },
-      onComplete: () => ScrollTrigger.refresh(),
-      onReverseComplete: () => {
-        gsap.set(panel, { visibility: "hidden" });
-        ScrollTrigger.refresh();
-      },
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const refresh = () => {
+    if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+  };
+  // Stack alternating cards independently, restoring their original order on mobile.
+  const mobile = window.matchMedia("(max-width: 768px)");
+  document.querySelectorAll(".projects-grid").forEach((grid) => {
+    const cards = [...grid.querySelectorAll(":scope > .projects-content")];
+    // Measure only the summaries so expanding details never resizes the other column.
+    const summaries = cards.map(card => card.querySelector(".project-showcase"));
+    const alignPairs = () => {
+      if (mobile.matches) return;
+      const heights = summaries.map(summary => summary.getBoundingClientRect().height);
+      for (let i = 0; i + 1 < summaries.length; i += 2) {
+        const difference = heights[i + 1] - heights[i];
+        summaries[i].style.marginBottom = Math.max(0, difference) + "px";
+        summaries[i + 1].style.marginBottom = Math.max(0, -difference) + "px";
+      }
+    };
+    const observer = new ResizeObserver(alignPairs);
+    const columns = [document.createElement("div"), document.createElement("div")];
+    columns.forEach((column) => column.className = "projects-column");
+    const layout = () => {
+      if (mobile.matches) {
+        observer.disconnect();
+        summaries.forEach(summary => summary.style.removeProperty("margin-bottom"));
+        grid.append(...cards);
+        columns.forEach((column) => column.remove());
+      } else {
+        grid.append(...columns);
+        cards.forEach((card, index) => columns[index % 2].append(card));
+        summaries.forEach(summary => observer.observe(summary));
+        alignPairs();
+      }
+    };
+    if (!mobile.matches) layout();
+    mobile.addEventListener("change", () => {
+      layout();
+      refresh();
     });
+  });
 
-    tl.set(panel, { visibility: "visible" })
-      .fromTo(panel, { height: 0 }, { height: "auto", duration: 0.6 })
-      .fromTo(
-        blocks,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, stagger: 0.12 },
-        "-=0.3",
-      )
-      .to(arrow, { rotation: 180, duration: 0.4 }, 0);
+  document.querySelectorAll(".projects-grid .project-toggle").forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
+    const inner = panel.querySelector(".project-details-inner");
+    const label = btn.querySelector(".label");
+    let animation;
 
-    if (reduceMotion) tl.timeScale(100);
-
-    let open = false;
     btn.addEventListener("click", () => {
-      open = !open;
-      btn.setAttribute("aria-expanded", open);
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      if (animation) animation.kill();
+      const height = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+      btn.setAttribute("aria-expanded", String(open));
       label.textContent = open ? "Show less" : "Read more";
-      open ? tl.play() : tl.reverse();
+      panel.inert = !open;
+
+      if (reducedMotion.matches || typeof gsap === "undefined") {
+        panel.hidden = !open;
+        panel.style.removeProperty("height");
+        refresh();
+        return;
+      }
+      panel.hidden = false;
+      animation = gsap.fromTo(panel, { height }, {
+        height: open ? inner.offsetHeight : 0,
+        duration: 0.42, ease: "power3.inOut",
+        onComplete: () => {
+          panel.hidden = !open;
+          panel.style.removeProperty("height");
+          refresh();
+        }
+      });
     });
   });
 });
@@ -313,6 +349,7 @@ window.addEventListener("pageshow", (e) => {
 
 // ---------- components sticky horizontal scroll----------
 window.addEventListener("load", () => {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
   const scrollWrap = document.querySelector(".components-scroll");
   const viewport = document.querySelector(".components-viewport");
   const track = document.querySelector(".components-grid");

@@ -29,6 +29,14 @@
   z-index: 1;
 }
 
+.components-viewport > .section-divider {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  padding-top: clamp(64px, 9svh, 88px);
+  pointer-events: none;
+}
+
 .components-grid {
   display: flex;
   width: 100%;
@@ -62,9 +70,10 @@ html.components-snap {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 8vw;
+  padding: 120px 8vw 60px;
   background-color: var(--card-bg, #14213d);
   background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, .65) 0%, transparent 160px),
     linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
     var(--card-img, none);
   background-size: cover;
@@ -137,7 +146,7 @@ html.components-snap {
 @media (max-width: 768px) {
   .component-card {
     align-items: flex-start;
-    padding: 150px 24px calc(60px + var(--bar-gap));
+    padding: 116px 24px calc(60px + var(--bar-gap));
   }
 
   .component-shot img {
