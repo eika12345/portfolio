@@ -80,8 +80,6 @@ html.components-snap {
   background-position: center;
   position: relative;
   overflow: hidden;
-  border-top: 2px solid var(--color-white);
-  border-bottom: 2px solid var(--color-white);
 }
 
 .component-card:nth-child(1) {
