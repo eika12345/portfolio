@@ -23,7 +23,7 @@
 }
 .projects-intro > p {
   max-width: 42ch;
-  color: #dce5f6;
+  color: var(--color-text-light);
   font: 1.05rem/1.65 var(--font-body-medium);
 }
 .projects .projects-grid {
@@ -71,14 +71,14 @@
   overflow-wrap: anywhere;
 }
 .projects .projects-content p {
-  color: #dce5f6;
+  color: var(--color-text-light);
   font: 1rem/1.6 var(--font-body-medium);
   overflow-wrap: anywhere;
 }
 .projects .projects-content p a { color: var(--color-primary); }
 .projects .project-tags { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 16px; }
 .projects .project-tags .tag {
-  color: #dce5f6;
+  color: var(--color-text-light);
   font: .78rem/1.5 var(--font-body-medium);
   padding: 0;
   border: 0;

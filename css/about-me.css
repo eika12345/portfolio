@@ -188,7 +188,7 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: bold;
-  color: white;
+  color: var(--color-white);
   display: inline-block;
 }
 

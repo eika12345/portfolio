@@ -71,7 +71,7 @@ html.components-snap {
   align-items: center;
   justify-content: center;
   padding: 120px 8vw 60px;
-  background-color: var(--card-bg, #14213d);
+  background-color: var(--card-bg, var(--color-background));
   background-image:
     linear-gradient(to bottom, rgba(0, 0, 0, .65) 0%, transparent 160px),
     linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
@@ -80,20 +80,20 @@ html.components-snap {
   background-position: center;
   position: relative;
   overflow: hidden;
-  border-top: 2px solid white;
-  border-bottom: 2px solid white;
+  border-top: 2px solid var(--color-white);
+  border-bottom: 2px solid var(--color-white);
 }
 
 .component-card:nth-child(1) {
-  --card-bg: #efeae7;
+  --card-bg: var(--color-background-dark);
   --card-img: url('../images/mapbg.jpg');
 }
 .component-card:nth-child(2) {
-  --card-bg: #efeae7;
+  --card-bg: var(--color-background-dark);
   --card-img: url('../images/eventsbg.jpg');
 }
 .component-card:nth-child(3) {
-  --card-bg: #efeae7;
+  --card-bg: var(--color-background-dark);
   --card-img: url('../images/emailsubbg.jpg');
 }
 

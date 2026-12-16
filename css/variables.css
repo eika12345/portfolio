@@ -1,14 +1,14 @@
 :root {
   /* Colors */
-  --color-primary: #00FFA7;
-  --color-secondary: #00FFA7;
-  --color-tertiary: #b0fce1;
+  --color-primary: #A3D5FF;
+  --color-secondary: #A3D5FF;
+  --color-tertiary: #D1EAFF;
 
-  --color-text: #111827;
-  --color-text-light: #4b5563;
-  --color-background: #28385a;
-  --color-background-dark: #111827;
-  --color-white: #ffffff;
+  --color-text: var(--color-white);
+  --color-text-light: #A3ACB5;
+  --color-background: #191B1E;
+  --color-background-dark: #101214;
+  --color-white: #F1F4F7;
 
   /* Fonts */
   --font-heading: "NeueMontreal-Bold", sans-serif;
