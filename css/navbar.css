@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-/* navbar grain 
+/* navbar grain
 .navbar::before {
   content: "";
   position: absolute;
@@ -18,7 +18,7 @@
   height: 100%;
   pointer-events: none;
   background-image: repeating-conic-gradient(
-    rgba(255,255,255,0.05) 0% 10%, 
+    rgba(255,255,255,0.05) 0% 10%,
     rgba(0,0,0,0.05) 10% 20%
   );
   background-size: 3px 3px;
@@ -82,9 +82,11 @@
 .menu-toggle.active span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
+
 .menu-toggle.active span:nth-child(2) {
   opacity: 0;
 }
+
 .menu-toggle.active span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
@@ -94,9 +96,9 @@
     display: flex;
   }
 
-   .nav-links {
+  .nav-links {
     position: fixed;
-    top: 41px;           
+    top: 41px;
     left: 0;
     right: 0;
     display: flex;
@@ -111,7 +113,7 @@
   }
 
   .nav-links.open {
-    max-height: 350px; 
+    max-height: 350px;
     pointer-events: all;
   }
 

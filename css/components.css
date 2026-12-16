@@ -88,10 +88,12 @@ html.components-snap {
   --card-bg: var(--color-background-dark);
   --card-img: url('../images/mapbg.jpg');
 }
+
 .component-card:nth-child(2) {
   --card-bg: var(--color-background-dark);
   --card-img: url('../images/eventsbg.jpg');
 }
+
 .component-card:nth-child(3) {
   --card-bg: var(--color-background-dark);
   --card-img: url('../images/emailsubbg.jpg');
