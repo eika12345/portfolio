@@ -84,25 +84,38 @@ document.addEventListener("DOMContentLoaded", () => {
 if (typeof AOS !== "undefined") AOS.init({ duration: 800, once: true });
 
 // Formspree
+const contactReadyAt = performance.now() + 2000;
+let toastDismissTimer;
+let toastHideTimer;
 document
   .getElementById("contact-form")
   .addEventListener("submit", async function (e) {
     e.preventDefault();
     const form = e.target;
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton.disabled) return;
     const toast = document.getElementById("form-toast");
     const toastText = document.getElementById("form-toast-text");
 
     function showToast(message, type = "success", duration = 3000) {
+      clearTimeout(toastDismissTimer);
+      clearTimeout(toastHideTimer);
       toastText.textContent = message;
       toast.classList.remove("hidden", "success", "error");
       toast.classList.add(type);
       requestAnimationFrame(() => toast.classList.add("show"));
-      setTimeout(() => {
+      toastDismissTimer = setTimeout(() => {
         toast.classList.remove("show");
-        setTimeout(() => toast.classList.add("hidden"), 500);
+        toastHideTimer = setTimeout(() => toast.classList.add("hidden"), 500);
       }, duration);
     }
 
+    if (performance.now() < contactReadyAt) {
+      showToast("Please wait a moment and try again.", "error");
+      return;
+    }
+
+    submitButton.disabled = true;
     try {
       const response = await fetch(form.action, {
         method: form.method,
@@ -118,6 +131,8 @@ document
       }
     } catch (error) {
       showToast("Network error. Please try again later.", "error");
+    } finally {
+      submitButton.disabled = false;
     }
   });
 
