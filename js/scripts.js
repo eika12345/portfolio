@@ -83,6 +83,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if (typeof AOS !== "undefined") AOS.init({ duration: 800, once: true });
 
+// Keep the redesign visible until the original screenshot is available.
+document.querySelectorAll(".comparison").forEach((frame) => {
+  const original = frame.querySelector(".comparison-before");
+  const slider = frame.querySelector("input");
+
+  function updateComparison() {
+    const before = slider.valueAsNumber;
+    frame.style.setProperty("--split", before + "%");
+    frame.classList.toggle("show-before", before >= 30);
+    frame.classList.toggle("show-after", before <= 70);
+    slider.setAttribute("aria-valuetext", `${before}% original, ${100 - before}% redesign`);
+  }
+
+  function enableComparison() {
+    updateComparison();
+    slider.hidden = false;
+    frame.classList.add("ready");
+  }
+
+  slider.addEventListener("input", updateComparison);
+  if (original.naturalWidth) enableComparison();
+  else original.addEventListener("load", enableComparison, { once: true });
+});
+
 // Formspree
 const contactReadyAt = performance.now() + 2000;
 let toastDismissTimer;
