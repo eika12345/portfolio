@@ -1,40 +1,4 @@
-// preloader 100% screen //
 document.addEventListener("DOMContentLoaded", () => {
-  let progress = 0;
-  const progressText = document.getElementById("progress-text");
-  const preloader = document.getElementById("preloader");
-
-  document.body.style.overflow = "hidden";
-
-  function updateProgress() {
-    if (progress < 100) {
-      progress += Math.floor(Math.random() * 11) + 8;
-      if (progress > 100) progress = 100;
-
-      progressText.textContent = progress + "%";
-
-      const delay = Math.floor(Math.random() * 200) + 20;
-      setTimeout(updateProgress, delay);
-    } else {
-      // Pause at 100% before sliding
-      setTimeout(() => {
-        preloader.classList.add("preloader-finish");
-
-        // Re-enable scrolling when preloader slides away
-        document.body.style.overflow = "auto";
-
-        setTimeout(() => {
-          preloader.style.display = "none";
-        }, 1000);
-      }, 500); // pause time
-    }
-  }
-
-  updateProgress();
-});
-
-  
-   document.addEventListener("DOMContentLoaded", () => {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -53,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  window.addEventListener('load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     const debugMarkers = false;
 
@@ -170,7 +134,7 @@ document
   });
 
 // ---------- Projects: individual scroll reveals ----------
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
   const mm = gsap.matchMedia();
@@ -181,11 +145,11 @@ window.addEventListener("load", () => {
 
         // Each project has its own trigger, instead of animating the entire gallery.
         gsap.timeline({
-          scrollTrigger: { trigger: project, start: "top 88%", once: true },
+          scrollTrigger: { trigger: project, start: "top bottom+=160", once: true },
           defaults: { ease: "power3.out" }
         })
           .fromTo(imageFrame, { clipPath: "inset(0 0 100% 0)" },
-            { clipPath: "inset(0 0 0% 0)", duration: 0.8, clearProps: "clipPath" })
+            { clipPath: "inset(0 0 0% 0)", duration: 0.55, clearProps: "clipPath" })
           .fromTo(imageFrame, { scale: 0.965 }, { scale: 1, duration: 1.05 }, 0)
           .from(text.children, { y: 20, opacity: 0, duration: 0.45,
             stagger: 0.075, clearProps: "transform,opacity" }, 0.24);
@@ -374,17 +338,6 @@ const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (typeof ScrollTrigger !== "undefined") ScrollTrigger.clearScrollMemory("manual");
-toTop();
-
-window.addEventListener("load", () => {
-  toTop();
-  requestAnimationFrame(toTop);
-  setTimeout(toTop, 100);
-  setTimeout(() => {
-    toTop();
-    if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
-  }, 400);
-});
 
 window.addEventListener("beforeunload", () => {
   if (typeof ScrollTrigger !== "undefined") ScrollTrigger.clearScrollMemory("manual");
@@ -396,7 +349,7 @@ window.addEventListener("pageshow", (e) => {
 });
 
 // ---------- components sticky horizontal scroll----------
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
   const scrollWrap = document.querySelector(".components-scroll");
   const viewport = document.querySelector(".components-viewport");
