@@ -9,7 +9,7 @@
   --screen-h: 100vh;
   --bar-gap: 0px;
   position: relative;
-  height: calc((var(--panels, 3) - 1) * var(--snap-step) + var(--screen-h));
+  height: calc((var(--panels, 4) - 1) * var(--snap-step) + var(--screen-h));
 }
 
 @supports (height: 100svh) {
@@ -84,15 +84,20 @@ html.components-snap {
 
 .component-card:nth-child(1) {
   --card-bg: var(--color-background-dark);
-  --card-img: url('../images/mapbg.jpg');
+  --card-img: url('../images/analyticsbg.jpg');
 }
 
 .component-card:nth-child(2) {
   --card-bg: var(--color-background-dark);
-  --card-img: url('../images/eventsbg.jpg');
+  --card-img: url('../images/mapbg.jpg');
 }
 
 .component-card:nth-child(3) {
+  --card-bg: var(--color-background-dark);
+  --card-img: url('../images/eventsbg.jpg');
+}
+
+.component-card:nth-child(4) {
   --card-bg: var(--color-background-dark);
   --card-img: url('../images/emailsubbg.jpg');
 }
