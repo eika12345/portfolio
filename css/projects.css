@@ -97,35 +97,52 @@
 
 .comparison.ready .comparison-divider {
   position: absolute;
+  z-index: 2;
+  pointer-events: none;
   inset: 0 auto 0 var(--split);
   transform: translateX(-50%);
   width: 2px;
-  background: white;
+  background: var(--color-primary);
   box-shadow: 0 0 5px #0009;
 }
 
+.comparison.ready .comparison-divider::before,
 .comparison.ready .comparison-divider::after {
-  content: "↔";
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 38px;
-  border-radius: 50%;
-  background: white;
-  color: #141414;
-  font: bold 24px/38px Arial, sans-serif;
-  text-align: center;
-  box-shadow: 0 2px 10px #0005;
+}
+
+.comparison.ready .comparison-divider::before {
+  width: 40px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px #10121455, 0 3px 12px #0005;
+  transition: background-color .2s;
+}
+
+.comparison.ready .comparison-divider::after {
+  width: 22px;
+  height: 14px;
+  background: var(--color-background-dark);
+  clip-path: polygon(32% 0, 40% 12%, 16% 50%, 40% 88%, 32% 100%, 0 50%,
+                     32% 0, 68% 0, 100% 50%, 68% 100%, 60% 88%, 84% 50%, 60% 12%, 68% 0);
+}
+
+.comparison.ready input:is(:hover, :focus-visible, :active) + .comparison-divider::before {
+  background: var(--color-tertiary);
 }
 
 .comparison:has(input:focus-visible) {
-  outline: 3px solid white;
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
-.comparison.show-before::before,
-.comparison.show-after::after {
+.comparison.ready::before,
+.comparison.ready::after {
   position: absolute;
   z-index: 1;
   bottom: 10px;
@@ -135,16 +152,34 @@
   color: white;
   font-size: 13px;
   letter-spacing: .03em;
+  pointer-events: none;
 }
 
-.comparison.show-before::before {
+.comparison.ready::before {
   content: "Before";
   left: 10px;
+  /* Keep a 4px gap even when the divider outruns the transform transition. */
+  translate: min(0px, calc(var(--before-space) - 100% - 14px));
+  transform: translateX(calc(-100% - 12px));
 }
 
-.comparison.show-after::after {
+.comparison.ready::after {
   content: "After";
   right: 10px;
+  translate: max(0px, calc(100% + 14px - var(--after-space)));
+  transform: translateX(calc(100% + 12px));
+}
+
+.comparison.show-before::before,
+.comparison.show-after::after {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comparison.ready::before,
+  .comparison.ready::after {
+    transition: transform 220ms ease-out;
+  }
 }
 
 .projects .project-showcase-text {

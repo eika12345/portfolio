@@ -87,16 +87,25 @@ if (typeof AOS !== "undefined") AOS.init({ duration: 800, once: true });
 document.querySelectorAll(".comparison").forEach((frame) => {
   const original = frame.querySelector(".comparison-before");
   const slider = frame.querySelector("input");
+  let width = frame.clientWidth;
 
   function updateComparison() {
     const before = slider.valueAsNumber;
+    const divider = width * before / 100;
     frame.style.setProperty("--split", before + "%");
-    frame.classList.toggle("show-before", before >= 30);
-    frame.classList.toggle("show-after", before <= 70);
+    frame.style.setProperty("--before-space", divider + "px");
+    frame.style.setProperty("--after-space", (width - divider) + "px");
+    // Allow for each label's width, its edge inset and a small gap.
+    frame.classList.toggle("show-before", divider >= 82);
+    frame.classList.toggle("show-after", width - divider >= 72);
     slider.setAttribute("aria-valuetext", `${before}% original, ${100 - before}% redesign`);
   }
 
   function enableComparison() {
+    new ResizeObserver(([entry]) => {
+      width = entry.contentRect.width;
+      updateComparison();
+    }).observe(frame);
     updateComparison();
     slider.hidden = false;
     frame.classList.add("ready");
