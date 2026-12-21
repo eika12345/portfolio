@@ -89,15 +89,20 @@ html.components-snap {
 
 .component-card:nth-child(2) {
   --card-bg: var(--color-background-dark);
-  --card-img: url('../images/mapbg.jpg');
+  --card-img: url('../images/barberbookingbg.jpg');
 }
 
 .component-card:nth-child(3) {
   --card-bg: var(--color-background-dark);
-  --card-img: url('../images/eventsbg.jpg');
+  --card-img: url('../images/mapbg.jpg');
 }
 
 .component-card:nth-child(4) {
+  --card-bg: var(--color-background-dark);
+  --card-img: url('../images/eventsbg.jpg');
+}
+
+.component-card:nth-child(5) {
   --card-bg: var(--color-background-dark);
   --card-img: url('../images/emailsubbg.jpg');
 }
