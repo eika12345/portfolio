@@ -127,6 +127,15 @@
   padding-top: 1rem;
 }
 
+@media (width > 900px) {
+  .stat {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 .stat-number {
   display: block;
   font-family: var(--font-heading);
