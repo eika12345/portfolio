@@ -10,7 +10,6 @@
   document.body.style.overflow = "hidden";
 
   function finish() {
-    clearTimeout(timeout);
     clearTimeout(hold);
     cancelAnimationFrame(frame);
     document.body.style.overflow = "";
@@ -18,7 +17,6 @@
     setTimeout(() => overlay.remove(), reducedMotion ? 0 : 1000);
   }
   let frame, hold;
-  const timeout = setTimeout(finish, 4000);
 
   // The browser selects the appropriate mobile or desktop source for each picture.
   const images = new Map();
