@@ -350,19 +350,45 @@ window.addEventListener("pageshow", (e) => {
 
 // ---------- components sticky horizontal scroll----------
 document.addEventListener("DOMContentLoaded", () => {
-  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
   const scrollWrap = document.querySelector(".components-scroll");
   const viewport = document.querySelector(".components-viewport");
   const track = document.querySelector(".components-grid");
-  const cards = gsap.utils.toArray(".component-card");
+  const cards = document.querySelectorAll(".component-card");
 
   if (!scrollWrap || !viewport || !track || cards.length < 2) return;
-
-  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const html = document.documentElement;
   const steps = cards.length - 1;
   scrollWrap.style.setProperty("--panels", cards.length);
+
+  // Follow the sticky element's actual travel, even as mobile browser bars resize.
+  if (matchMedia("(pointer: coarse), (max-width: 768px)").matches ||
+      typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+    let frame = 0;
+    let previous;
+    function render() {
+      frame = 0;
+      const bounds = scrollWrap.getBoundingClientRect();
+      const distance = bounds.height - viewport.getBoundingClientRect().height;
+      const progress = distance > 0 ? Math.max(0, Math.min(1, -bounds.top / distance)) : 0;
+      if (progress === previous) return;
+      previous = progress;
+      track.style.transform = `translate3d(${-100 * steps * progress}%, 0, 0)`;
+    }
+    function scheduleRender() {
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+    window.addEventListener("scroll", scheduleRender, { passive: true });
+    window.addEventListener("resize", scheduleRender);
+    window.addEventListener("pageshow", scheduleRender);
+    const observer = new ResizeObserver(scheduleRender);
+    observer.observe(document.body);
+    observer.observe(scrollWrap);
+    render();
+    return;
+  }
+
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const snaps = document.createElement("div");
   snaps.className = "components-snaps";
